@@ -1,0 +1,85 @@
+{
+  "$schema": "./node_modules/json-server/schema.json",
+  "users": [
+    {
+      "id": "1",
+      "name": "Alice"
+    },
+    {
+      "id": "2",
+      "name": "Bob"
+    },
+    {
+      "id": "3",
+      "name": "Charlie"
+    },
+    {
+      "id": "4",
+      "name": "David"
+    },
+    {
+      "id": "5",
+      "name": "Eve"
+    },
+    {
+      "id": "6",
+      "name": "Frank"
+    },
+    {
+      "id": "7",
+      "name": "Grace"
+    },
+    {
+      "id": "8",
+      "name": "Hannah"
+    },
+    {
+      "id": "9",
+      "name": "Ivan"
+    },
+    {
+      "id": "10",
+      "name": "Judy"
+    },
+    {
+      "id": "11",
+      "name": "Kevin"
+    },
+    {
+      "id": "12",
+      "name": "Laura"
+    },
+    {
+      "id": "13",
+      "name": "Mike"
+    },
+    {
+      "id": "14",
+      "name": "Nina"
+    },
+    {
+      "id": "15",
+      "name": "Oscar"
+    },
+    {
+      "id": "16",
+      "name": "Paul"
+    },
+    {
+      "id": "17",
+      "name": "Quinn"
+    },
+    {
+      "id": "18",
+      "name": "Rachel"
+    },
+    {
+      "id": "19",
+      "name": "Sam"
+    },
+    {
+      "id": "20",
+      "name": "Tina"
+    }
+  ]
+}
