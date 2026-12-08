@@ -3,6 +3,7 @@
 	import { page } from '$app/state';
 	import { SvelteURLSearchParams } from 'svelte/reactivity';
 	import type { PageProps } from './$types';
+
 	let { data }: PageProps = $props();
 
 	function generateLink(values: Record<string, string | number>) {
@@ -37,6 +38,7 @@
 	<div>
 		<input type="hidden" name="sort" value={page.url.searchParams.get('sort') ?? data.sort} />
 		<button type="submit">検索</button>
+		<a href={resolve('/users/[slug]', { slug: 'new' })}>新規登録</a>
 	</div>
 </form>
 <table border="1">
@@ -57,7 +59,9 @@
 	<tbody>
 		{#each data.users as user (user.id)}
 			<tr>
-				<td>{user.id}</td>
+				<td>
+					<a href={resolve('/users/[slug]', { slug: user.id })}>{user.id}</a>
+				</td>
 				<td>{user.name}</td>
 			</tr>
 		{:else}
