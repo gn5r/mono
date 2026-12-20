@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:19-trixie
+    container_name: postgres
+    environment:
+      - POSTGRES_USER=mono
+      - POSTGRES_PASSWORD=mono
+      - POSTGRES_DB=mono
+    volumes:
+      - pgdata:/var/lib/postgresql
+    ports:
+      - 5432:5432
+
+volumes:
+  pgdata:
