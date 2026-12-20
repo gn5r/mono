@@ -1,9 +1,13 @@
 {
     "editor.formatOnSave": true,
+    "java.configuration.updateBuildConfiguration": "automatic",
     "[typescript]": {
         "editor.defaultFormatter": "esbenp.prettier-vscode"
     },
     "[svelte]": {
         "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[java]": {
+        "editor.defaultFormatter": "josevseb.google-java-format-for-vs-code"
     }
 }
