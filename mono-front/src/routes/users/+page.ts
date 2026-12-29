@@ -1,7 +1,7 @@
 import type { PageLoad } from './$types';
 
 type User = {
-	id: string;
+	id: number;
 	name: string;
 };
 
@@ -26,9 +26,9 @@ export const load: PageLoad = async ({ url, fetch }) => {
 	const params = new URLSearchParams({ _sort: sort, _page: page });
 
 	if (id) params.set('id', id);
-	if (name) params.set('name:contains', name);
+	if (name) params.set('name', name);
 
-	const res = await fetch(`http://localhost:3000/users?${params.toString()}`);
+	const res = await fetch(`http://localhost:8080/users?${params.toString()}`);
 	const result = (await res.json()) as UsersResponse;
 	console.debug(result);
 

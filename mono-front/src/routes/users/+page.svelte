@@ -60,7 +60,7 @@
 		{#each data.users as user (user.id)}
 			<tr>
 				<td>
-					<a href={resolve('/users/[slug]', { slug: user.id })}>{user.id}</a>
+					<a href={resolve('/users/[slug]', { slug: String(user.id) })}>{user.id}</a>
 				</td>
 				<td>{user.name}</td>
 			</tr>

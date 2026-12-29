@@ -6,7 +6,7 @@
 	let { data }: PageProps = $props();
 	let id = $state('');
 	let name = $derived(data.user.name);
-	const API_URL = 'http://localhost:3000/users';
+	const API_URL = 'http://localhost:8080/users';
 
 	async function handleCreate() {
 		if (confirm('登録しますか？')) {
