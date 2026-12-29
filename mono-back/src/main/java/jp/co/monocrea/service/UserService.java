@@ -45,6 +45,36 @@ public class UserService {
     return new PageDto<>(1, prev, next, total, total, count.intValue(), users);
   }
 
+  @Transactional
+  public User create(User user) {
+    User entity = userRepository.findById(user.getId().longValue());
+    if (entity != null) {
+      return null;
+    }
+    userRepository.persist(user);
+    return user;
+  }
+
+  @Transactional
+  public User update(Long id, User user) {
+    User entity = userRepository.findById(id);
+    if (entity == null) {
+      return null;
+    }
+    entity.setName(user.getName());
+    return entity;
+  }
+
+  @Transactional
+  public User delete(Long id) {
+    User entity = userRepository.findById(id);
+    if (entity == null) {
+      return null;
+    }
+    userRepository.delete(entity);
+    return entity;
+  }
+
   private Sort createSort(String sortKey) {
     Sort sort = Sort.by("id", Sort.Direction.Ascending);
 

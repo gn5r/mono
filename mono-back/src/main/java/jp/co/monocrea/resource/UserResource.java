@@ -1,6 +1,9 @@
 package jp.co.monocrea.resource;
 
+import jakarta.ws.rs.DELETE;
 import jakarta.ws.rs.GET;
+import jakarta.ws.rs.POST;
+import jakarta.ws.rs.PUT;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.QueryParam;
@@ -25,8 +28,7 @@ public class UserResource {
   public Response getOne(@PathParam("id") Long id) {
     User user = userService.getUserById(id);
     if (user == null) {
-      ErrorDto error = new ErrorDto("Not Found");
-      return Response.status(Status.NOT_FOUND).entity(error).build();
+      return buildNotFound();
     } else {
       return Response.ok(user).build();
     }
@@ -46,5 +48,45 @@ public class UserResource {
     }
 
     return Response.ok(result).build();
+  }
+
+  @POST
+  public Response create(User user) {
+    if (user.getId() == null) {
+      ErrorDto error = new ErrorDto("ID is null");
+      return Response.status(Status.BAD_REQUEST).entity(error).build();
+    }
+
+    User entity = userService.create(user);
+    if (entity == null) {
+      ErrorDto error = new ErrorDto("Already exists");
+      return Response.status(Status.BAD_REQUEST).entity(error).build();
+    }
+    return Response.status(Status.CREATED).entity(entity).build();
+  }
+
+  @PUT
+  @Path("/{id}")
+  public Response update(@PathParam("id") Long id, User user) {
+    User entity = userService.update(id, user);
+    if (entity == null) {
+      return buildNotFound();
+    }
+    return Response.ok(entity).build();
+  }
+
+  @DELETE
+  @Path("/{id}")
+  public Response delete(@PathParam("id") Long id) {
+    User entity = userService.delete(id);
+    if (entity == null) {
+      return buildNotFound();
+    }
+    return Response.ok(entity).build();
+  }
+
+  private Response buildNotFound() {
+    ErrorDto error = new ErrorDto("Not Found");
+    return Response.status(Status.NOT_FOUND).entity(error).build();
   }
 }
