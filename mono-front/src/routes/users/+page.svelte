@@ -28,12 +28,12 @@
 <h1>ユーザー検索画面</h1>
 <form method="GET">
 	<div>
-		<label for="id">ユーザーID</label>
-		<input type="text" name="id" value={page.url.searchParams.get('id')} />
+		<label for="search-id">ユーザーID</label>
+		<input type="text" id="search-id" name="id" value={page.url.searchParams.get('id')} />
 	</div>
 	<div>
-		<label for="name">ユーザー名</label>
-		<input type="text" name="name" value={page.url.searchParams.get('name')} />
+		<label for="search-name">ユーザー名</label>
+		<input type="text" id="search-name" name="name" value={page.url.searchParams.get('name')} />
 	</div>
 	<div>
 		<input type="hidden" name="sort" value={page.url.searchParams.get('sort') ?? data.sort} />
