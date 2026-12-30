@@ -57,16 +57,17 @@
 
 <form onsubmit={(e) => e.preventDefault()}>
 	<div>
-		<span>ユーザーID</span>
 		{#if data.isNew}
-			<input type="text" name="id" bind:value={id} required />
+			<label for="user-id">ユーザーID</label>
+			<input type="text" id="user-id" name="id" bind:value={id} required />
 		{:else}
-			<span>{data.user.id}</span>
+			<span>ユーザーID</span>
+			<span id="user-id">{data.user.id}</span>
 		{/if}
 	</div>
 	<div>
-		<label for="name">ユーザー名</label>
-		<input type="text" name="name" bind:value={name} required />
+		<label for="user-name">ユーザー名</label>
+		<input type="text" id="user-name" name="name" bind:value={name} required />
 	</div>
 	<div>
 		{#if data.isNew}
